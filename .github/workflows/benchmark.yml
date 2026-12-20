@@ -13,12 +13,14 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3.2.2
+        with:
+          packages: platform-tools
       - name: Install SDK packages
         run: |
           set +o pipefail
           yes | sdkmanager --licenses >/dev/null
           set -o pipefail
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "platforms;android-37" "build-tools;36.0.0"
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platforms;android-37" "build-tools;36.0.0"
       - uses: actions/cache@v4.2.3
         with:
           path: |
