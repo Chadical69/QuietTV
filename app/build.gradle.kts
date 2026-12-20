@@ -17,11 +17,11 @@ val fontAssets = tasks.register<Sync>("fontAssets") {
 val storePath = System.getenv("QUIETTV_KEYSTORE")
 android {
     namespace = "dev.quiet.tv"
-    compileSdk = 37
+    compileSdk = 36
     defaultConfig {
         applicationId = "dev.quiet.tv"
         minSdk = 28
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

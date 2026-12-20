@@ -13,12 +13,12 @@ unzip "$TOOLS_ZIP" -d "$ANDROID_HOME/cmdline-tools"
 mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 java -version
-( set +o pipefail; yes | sdkmanager --licenses )
+( set +o pipefail; yes 2>/dev/null | sdkmanager --licenses )
 sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" \
-  "platforms;android-37" "build-tools;36.0.0"
+  "platforms;android-36" "build-tools;36.0.0"
 ```
 
-Keep JAVA_HOME, ANDROID_HOME and PATH in your shell profile. The TV minimum is API 28. Compile and target are [API 37](https://developer.android.com/about/versions/17/setup-sdk) with the [AGP 9.1.1 toolchain](https://developer.android.com/build/releases/agp-9-1-0-release-notes). CI also installs the requested API 34 packages.
+Keep JAVA_HOME, ANDROID_HOME and PATH in your shell profile. The TV minimum is API 28. Compile and target are [API 36](https://developer.android.com/about/versions/16/setup-sdk) with the [AGP 9.1.1 toolchain](https://developer.android.com/build/releases/agp-9-1-0-release-notes). CI also installs the requested API 34 packages.
 
 From the repository root run
 

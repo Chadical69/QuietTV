@@ -2,12 +2,12 @@ plugins { id("com.android.test") }
 
 android {
     namespace = "dev.quiet.benchmark"
-    compileSdk = 37
+    compileSdk = 36
     targetProjectPath = ":app"
     experimentalProperties["android.experimental.self-instrumenting"] = true
     defaultConfig {
         minSdk = 28
-        targetSdk = 37
+        targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["androidx.benchmark.suppressErrors"] = "EMULATOR"
     }
