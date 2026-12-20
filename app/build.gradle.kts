@@ -2,7 +2,7 @@ plugins { id("com.android.application") }
 
 val inter by configurations.creating
 val fontAssets = tasks.register<Sync>("fontAssets") {
-    from({ zipTree(inter.singleFile) }) {
+    from(zipTree(inter.elements.map { it.single().asFile })) {
         include("**/InterVariable.ttf", "**/LICENSE.txt", "**/OFL.txt")
         eachFile { path = name }
         includeEmptyDirs = false

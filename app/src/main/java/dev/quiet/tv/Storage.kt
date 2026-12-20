@@ -19,7 +19,7 @@ private val pins = stringPreferencesKey("pins")
 private val favorites = stringPreferencesKey("favorites")
 private val hidden = stringSetPreferencesKey("hidden")
 private val clock = booleanPreferencesKey("clock")
-private val wallpaper = intPreferencesKey("wallpaper")
+private val wallpaperKey = intPreferencesKey("wallpaper")
 private val motion = intPreferencesKey("motion")
 private val scale = intPreferencesKey("scale")
 private val performance = booleanPreferencesKey("performance")
@@ -28,7 +28,7 @@ fun Preferences.home(defaultPins: List<String>): Home {
     fun ids(key: Preferences.Key<String>) = this[key]?.split(',')?.filter(String::isNotEmpty)
     return Home(
         Library(ids(pins) ?: defaultPins, ids(favorites).orEmpty(), this[hidden].orEmpty()),
-        this[clock] ?: true, this[wallpaper] ?: 0, this[motion] ?: 0,
+        this[clock] ?: true, this[wallpaperKey] ?: 0, this[motion] ?: 0,
         this[scale] ?: 8, this[performance] ?: false
     )
 }
@@ -39,7 +39,7 @@ suspend fun Context.save(home: Home) {
         it[favorites] = home.library.favorites.joinToString(",")
         it[hidden] = home.library.hidden
         it[clock] = home.clock24
-        it[wallpaper] = home.wallpaper
+        it[wallpaperKey] = home.wallpaper
         it[motion] = home.motion
         it[scale] = home.scale
         it[performance] = home.performance
